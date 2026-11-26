@@ -1,0 +1,12 @@
+[Unit]
+Description=Periodic AppleTV-HomeHub Cross-Machine Database Sync
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=5min
+RandomizedDelaySec=20s
+Persistent=true
+Unit=appletv-homehub-dbsync.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=AppleTV-HomeHub LAN-Only Household Apple TV Controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AppleTV-HomeHub
+ExecStart=%h/AppleTV-HomeHub/.venv/bin/python -m backend.app.main
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
